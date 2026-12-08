@@ -2861,19 +2861,19 @@
                             ]
                         },
                         "layers": [
-                            
+
                         ],
                         "obsm": [
                             "spatial"
                         ],
                         "varm": [
-                            
+
                         ],
                         "obsp": [
-                            
+
                         ],
                         "varp": [
-                            
+
                         ],
                         "uns": [
                             "coordinate_system",
@@ -2908,19 +2908,19 @@
                             ]
                         },
                         "layers": [
-                            
+
                         ],
                         "obsm": [
                             "spatial"
                         ],
                         "varm": [
-                            
+
                         ],
                         "obsp": [
-                            
+
                         ],
                         "varp": [
-                            
+
                         ],
                         "uns": [
                             "coordinate_system",
@@ -2999,7 +2999,7 @@
                             "spatial_distances"
                         ],
                         "varp": [
-                            
+
                         ],
                         "uns": [
                             "X_umap",
@@ -3089,7 +3089,7 @@
                             "spatial_distances"
                         ],
                         "varp": [
-                            
+
                         ],
                         "uns": [
                             "X_umap",
@@ -3177,7 +3177,6 @@
                             "spatial"
                         ],
                         "varm": [
-                            "PCs",
                             "X_pca_merged"
                         ],
                         "obsp": [
@@ -3185,7 +3184,7 @@
                             "distances"
                         ],
                         "varp": [
-                            
+
                         ],
                         "uns": [
                             "X_pca_merged",

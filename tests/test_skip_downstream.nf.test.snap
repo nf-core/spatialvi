@@ -4,7 +4,7 @@
             7,
             {
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "SDATA_MERGE": {
                     "python": "3.14.7",
@@ -355,8 +355,8 @@
         ],
         "timestamp": "2026-10-12T02:15:14.671695933",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     }
 }
