@@ -17,24 +17,24 @@
                     "fastqc": "0.13.0"
                 },
                 "REPORT": {
-                    "python": "3.14.7",
-                    "scanpy": "1.12.4",
-                    "squidpy": "1.8.2",
-                    "spatialdata": "0.8.0",
                     "anndata": "0.13.3.post0",
+                    "matplotlib": "3.11.1",
                     "numpy": "2.5.3",
                     "pandas": "3.0.5",
-                    "matplotlib": "3.11.1"
+                    "python": "3.14.7",
+                    "scanpy": "1.12.4",
+                    "spatialdata": "0.8.0",
+                    "squidpy": "1.8.2"
                 },
                 "REPORT_INTEGRATED": {
-                    "python": "3.14.7",
-                    "scanpy": "1.12.4",
-                    "squidpy": "1.8.2",
-                    "spatialdata": "0.8.0",
                     "anndata": "0.13.3.post0",
+                    "matplotlib": "3.11.1",
                     "numpy": "2.5.3",
                     "pandas": "3.0.5",
-                    "matplotlib": "3.11.1"
+                    "python": "3.14.7",
+                    "scanpy": "1.12.4",
+                    "spatialdata": "0.8.0",
+                    "squidpy": "1.8.2"
                 },
                 "SCANPY_CALCULATE_QC_METRICS": {
                     "anndata": "0.13.3.post0",
@@ -1786,19 +1786,19 @@
                             ]
                         },
                         "layers": [
-
+                            
                         ],
                         "obsm": [
                             "spatial"
                         ],
                         "varm": [
-
+                            
                         ],
                         "obsp": [
-
+                            
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "coordinate_system",
@@ -1877,7 +1877,7 @@
                             "spatial_distances"
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "X_umap",
@@ -1973,7 +1973,7 @@
                             "distances"
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "X_pca_merged",
@@ -1988,10 +1988,10 @@
                 }
             ]
         ],
-        "timestamp": "2026-11-06T18:24:10.511949586",
+        "timestamp": "2026-12-08T10:28:05.795600573",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "Space Ranger FFPE HD - segmentation (Space Ranger)": {
@@ -2009,27 +2009,27 @@
                     "python": "3.14.7"
                 },
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "REPORT": {
-                    "python": "3.14.7",
-                    "scanpy": "1.12.4",
-                    "squidpy": "1.8.2",
-                    "spatialdata": "0.8.0",
                     "anndata": "0.13.3.post0",
+                    "matplotlib": "3.11.1",
                     "numpy": "2.5.3",
                     "pandas": "3.0.5",
-                    "matplotlib": "3.11.1"
+                    "python": "3.14.7",
+                    "scanpy": "1.12.4",
+                    "spatialdata": "0.8.0",
+                    "squidpy": "1.8.2"
                 },
                 "REPORT_INTEGRATED": {
-                    "python": "3.14.7",
-                    "scanpy": "1.12.4",
-                    "squidpy": "1.8.2",
-                    "spatialdata": "0.8.0",
                     "anndata": "0.13.3.post0",
+                    "matplotlib": "3.11.1",
                     "numpy": "2.5.3",
                     "pandas": "3.0.5",
-                    "matplotlib": "3.11.1"
+                    "python": "3.14.7",
+                    "scanpy": "1.12.4",
+                    "spatialdata": "0.8.0",
+                    "squidpy": "1.8.2"
                 },
                 "SCANPY_CALCULATE_QC_METRICS": {
                     "anndata": "0.13.3.post0",
@@ -4101,19 +4101,19 @@
                             ]
                         },
                         "layers": [
-
+                            
                         ],
                         "obsm": [
                             "spatial"
                         ],
                         "varm": [
-
+                            
                         ],
                         "obsp": [
-
+                            
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "coordinate_system",
@@ -4189,7 +4189,7 @@
                             "spatial_distances"
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "X_umap",
@@ -4282,7 +4282,7 @@
                             "distances"
                         ],
                         "varp": [
-
+                            
                         ],
                         "uns": [
                             "X_pca_merged",
@@ -4297,7 +4297,7 @@
                 }
             ]
         ],
-        "timestamp": "2026-11-16T12:05:10.767787663",
+        "timestamp": "2026-12-08T12:19:04.680670059",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.5"
