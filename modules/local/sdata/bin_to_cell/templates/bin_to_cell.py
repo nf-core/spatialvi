@@ -7,6 +7,7 @@ becomes the main table of the SpatialData object.
 
 # Disable OpenMP CPU topology detection for macOS compatibility
 import os
+
 os.environ["KMP_AFFINITY"] = "disabled"
 
 # Keep caches in the task's work directory, which is always writable and
@@ -121,7 +122,7 @@ def group_bins(spaceranger_dir, segmentation):
     if cells.n_obs == 0:
         raise ValueError(NO_CELLS_MESSAGE)
 
-    library_id = list(adata.uns["spatial"].keys())[0]
+    library_id = next(iter(adata.uns["spatial"]))
     mpp = adata.uns["spatial"][library_id]["scalefactors"]["microns_per_pixel"]
     return cells, mpp
 
