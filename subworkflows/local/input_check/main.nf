@@ -125,7 +125,7 @@ def check_downstream_dir(input, hd_bin_size, segmentation_method) {
         "tissue_hires_image.png",
         "tissue_lowres_image.png"
     ]
-    def dir_file_objs = file("${spaceranger_dir}/**")
+    def dir_file_objs = files("${spaceranger_dir}/**")
     def classic_files_present = classic_required_files
         .every { f -> dir_file_objs*.name.contains(f) }
 
