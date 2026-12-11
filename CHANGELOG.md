@@ -18,6 +18,7 @@ compatible with further downstream analyses and/or exploration in _e.g._
 
 ### `Added`
 
+- Add full-size test profiles for Visium v1, v2 and HD (with Space Ranger segmentation), replacing the unavailable `test_full` dataset, and run all three in the AWS full tests [[#150](https://github.com/nf-core/spatialvi/pull/150)]
 - Use workflow outputs instead of `publishDir` for publishing results [[#167](https://github.com/nf-core/spatialvi/pull/167)]
 - Add pickled slot data outputs and `adata/extend`; don't output "raw" layer in raw data [[#153](https://github.com/nf-core/spatialvi/pull/153/)]
 - Add optional Visium HD cell segmentation with Space Ranger, Cellpose or a samplesheet `segmentation_file`, using cells instead of bins for the analysis [[#145](https://github.com/nf-core/spatialvi/issues/145) and [#161](https://github.com/nf-core/spatialvi/pull/161)]
