@@ -87,6 +87,38 @@
             }
         },
 
+        "segmentation_options": {
+            "title": "Segmentation options",
+            "type": "object",
+            "fa_icon": "fas fa-draw-polygon",
+            "description": "Options for cell segmentation of Visium HD data.",
+            "properties": {
+                "segmentation_method": {
+                    "type": "string",
+                    "enum": ["spaceranger", "cellpose"],
+                    "description": "Cell segmentation method for Visium HD: Space Ranger's own nucleus segmentation (`spaceranger`), or `cellpose` on the tissue image. Cannot be combined with a `segmentation_file` in the samplesheet.",
+                    "help_text": "When set, cells replace bins as the analysis unit. `cellpose` segments the samplesheet `image`; for raw data the result is passed to Space Ranger, for processed data the 2 µm bins are grouped into cells with bin2cell. `cellpose` needs a GPU (`-profile gpu`) on full-size Visium HD images.",
+                    "fa_icon": "fas fa-draw-polygon"
+                },
+                "segmentation_downscale": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "description": "Downscale factor of the tissue image before running cellpose. The default of 1 segments at full resolution; larger values are faster but detect far fewer cells.",
+                    "help_text": "The segmentation is scaled back to full-resolution pixels afterwards. Use values above 1 only for quick tests.",
+                    "fa_icon": "fas fa-compress"
+                },
+                "segmentation_expansion_distance": {
+                    "type": "number",
+                    "default": 5,
+                    "minimum": 0,
+                    "description": "Distance in microns by which Space Ranger expands nuclei into cells, for a nucleus `segmentation_file`. Not applied to `cellpose`, which segments whole cells. On the bin2cell path nuclei are expanded with bin2cell defaults.",
+                    "help_text": "Only used when Space Ranger runs on raw data. Set to 0 to use the nuclei as they are.",
+                    "fa_icon": "fas fa-arrows-alt"
+                }
+            }
+        },
+
         "filtering_options": {
             "title": "Filtering options",
             "type": "object",
@@ -143,7 +175,7 @@
                     "type": "integer",
                     "default": 0,
                     "description": "Target sum for normalization of counts per cell.",
-                    "help_text": "By default (with value 0), normalizes so that each cell has a total count equal to the median cell total before normalization. By specifying `1000000` the normalization become CPM normalization; `10000` is another common option for scRNA-seq data.",
+                    "help_text": "By default (with value 0), normalizes so that each cell has a total count equal to the median cell total before normalization; per sample for the per-sample analyses, and across all samples for the integration. By specifying `1000000` the normalization become CPM normalization; `10000` is another common option for scRNA-seq data.",
                     "fa_icon": "fas fa-crosshairs"
                 }
             }
@@ -421,7 +453,7 @@
                     "type": "string",
                     "default": "copy",
                     "description": "Method used to save pipeline results to output directory.",
-                    "help_text": "The Nextflow `publishDir` option specifies which intermediate files should be saved to the output directory. This option tells the pipeline what method should be used to move these files. See [Nextflow docs](https://www.nextflow.io/docs/latest/process.html#publishdir) for details.",
+                    "help_text": "The Nextflow workflow output definition specifies which files should be saved to the output directory. This option tells the pipeline what method should be used to move these files. See [Nextflow docs](https://www.nextflow.io/docs/latest/workflow.html#workflow-outputs) for details.",
                     "fa_icon": "fas fa-copy",
                     "enum": ["symlink", "rellink", "link", "copy", "copyNoFollow", "move"],
                     "hidden": true
@@ -488,7 +520,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
@@ -516,6 +548,9 @@
         },
         {
             "$ref": "#/$defs/visium_hd_options"
+        },
+        {
+            "$ref": "#/$defs/segmentation_options"
         },
         {
             "$ref": "#/$defs/filtering_options"

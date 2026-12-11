@@ -10,12 +10,14 @@ Supports:
 
 # Disable OpenMP CPU topology detection for macOS compatibility
 import os
+
 os.environ["KMP_AFFINITY"] = "disabled"
 
-# Fix numba caching issue in read-only containers
-os.environ["NUMBA_CACHE_DIR"] = "/tmp/numba_cache"
-os.environ["MPLCONFIGDIR"] = "/tmp/matplotlib"
-os.environ["XDG_CACHE_HOME"] = "/tmp/cache"
+# Keep caches in the task's work directory, which is always writable and
+# private to the task
+os.environ["NUMBA_CACHE_DIR"] = os.path.join(os.getcwd(), ".cache", "numba")
+os.environ["MPLCONFIGDIR"] = os.path.join(os.getcwd(), ".cache", "matplotlib")
+os.environ["XDG_CACHE_HOME"] = os.path.join(os.getcwd(), ".cache")
 
 import importlib.metadata
 import logging
@@ -28,9 +30,13 @@ import numpy as np
 import spatialdata
 import yaml
 from spatialdata.models import TableModel
+from threadpoolctl import threadpool_limits
 
 logging.basicConfig(level=logging.INFO, format="%(name)s - %(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
+
+# Limit BLAS/OpenMP threads to the allocated CPUs
+threadpool_limits(int("${task.cpus}"))
 
 
 def find_table_name(sdata, adata, sample_id):
@@ -56,7 +62,7 @@ def find_table_name(sdata, adata, sample_id):
     elif f"{sample_id}_table" in sdata.tables:
         return f"{sample_id}_table"
     elif len(sdata.tables) > 0:
-        return list(sdata.tables.keys())[0]
+        return next(iter(sdata.tables))
     else:
         raise ValueError("No tables found in SpatialData object")
 
@@ -230,7 +236,7 @@ def update_tables_from_concat(sdata, adata_concat, library_key):
         index_map = {idx: idx.rsplit("-", 1)[0] for idx in adata_subset.obs_names}
 
         # Add obsm fields
-        for key in adata_subset.obsm.keys():
+        for key in adata_subset.obsm:
             n_features = adata_subset.obsm[key].shape[1]
             if key not in table.obsm:
                 table.obsm[key] = np.full(
@@ -250,12 +256,8 @@ def update_tables_from_concat(sdata, adata_concat, library_key):
         new_cols = set(adata_subset.obs.columns) - set(table.obs.columns) - skip
 
         for col in new_cols:
-            table.obs[col] = np.nan
-            for i, new_idx in enumerate(adata_subset.obs_names):
-                orig_idx = index_map[new_idx]
-                if orig_idx in table.obs_names:
-                    table.obs.loc[orig_idx, col] = adata_subset.obs.iloc[i][col]
-
+            values = adata_subset.obs[col].rename(index=index_map)
+            table.obs[col] = values.reindex(table.obs_names)
             logger.info(f"  Added obs['{col}']")
 
 # -----------------------------------------------------------------------------

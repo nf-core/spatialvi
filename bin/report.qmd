@@ -36,6 +36,13 @@ artifact_dir = "artifacts"
 import os
 os.environ["KMP_AFFINITY"] = "disabled"
 
+# Keep caches in the task's work directory, which is always writable and
+# private to the task
+os.environ["NUMBA_CACHE_DIR"] = os.path.join(os.getcwd(), ".cache", "numba")
+os.environ["MPLCONFIGDIR"] = os.path.join(os.getcwd(), ".cache", "matplotlib")
+os.environ["XDG_CACHE_HOME"] = os.path.join(os.getcwd(), ".cache")
+
+import platform
 import sys
 import importlib.metadata
 
@@ -122,9 +129,18 @@ def display_table(table, hide_index=True, format_dict=None):
 # Load SpatialData
 sdata = spatialdata.read_zarr(input_sdata)
 
-# Get the table (assuming single sample, take first table)
-table_names = list(sdata.tables.keys())
-table_name = table_names[0]
+# Get the main table (assuming single sample; skip the Visium HD bin table,
+# which only exists next to a "<sample>_table" of cells)
+table_name = next(
+    (
+        t for t in sdata.tables
+        if t.endswith("_table")
+        and not (t.endswith("_bin_table") and t[: -len("_bin_table")] + "_table" in sdata.tables)
+    ),
+    None,
+)
+if table_name is None:
+    raise ValueError(f"No main table in SpatialData object; tables present: {list(sdata.tables)}")
 adata = sdata.tables[table_name]
 
 # Extract sample ID from table name
@@ -605,12 +621,15 @@ else:
 # Check for spatial autocorrelation results
 svg_key = None
 svg_method = None
+svg_stat = None
 if 'moranI' in adata.uns:
     svg_key = 'moranI'
     svg_method = "Moran's I"
+    svg_stat = 'I'
 elif 'gearyC' in adata.uns:
     svg_key = 'gearyC'
     svg_method = "Geary's C"
+    svg_stat = 'C'
 
 if svg_key:
     svg_df = adata.uns[svg_key]
@@ -624,19 +643,20 @@ if svg_key:
 
 ## Top spatially variable genes
 
-The following table shows the top 15 spatially variable genes, along with their
-respective Moran's I and adjusted p-value.
+The following table shows the top spatially variable genes, along with their
+respective spatial autocorrelation statistic (Moran's I or Geary's C) and
+adjusted p-value.
 
 ```{python}
 if svg_key:
     n_display = n_top_svgs
-    top_svg = svg_df.head(n_display)
+    top_svg = svg_df.head(n_display).copy()
     top_svg['Gene'] = top_svg.index
     top_svg['Rank'] = range(1, len(top_svg) + 1)
-    top_svg = top_svg[['Rank', 'Gene', 'I', 'pval_norm_fdr_bh']]
-    top_svg.columns = ['Rank', 'Gene', "Moran's I", 'Adj. p-value']
+    top_svg = top_svg[['Rank', 'Gene', svg_stat, 'pval_norm_fdr_bh']]
+    top_svg.columns = ['Rank', 'Gene', svg_method, 'Adj. p-value']
     format_dict = {
-        "Moran's I": '{:.3f}',
+        svg_method: '{:.3f}',
         'Adj. p-value': '{:.3g}'
     }
     display_table(top_svg, format_dict=format_dict)
@@ -730,7 +750,8 @@ display(Markdown("\n".join(summary_sections)))
 
 # Session info
 
-```{python}
+```{python package-versions}
+# Build list of package versions
 packages = ['scanpy', 'squidpy', 'spatialdata', 'anndata', 'numpy', 'pandas',
     'matplotlib']
 versions = {}
@@ -740,6 +761,13 @@ for pkg in packages:
     except:
         pass
 
-session_info = pd.DataFrame(versions.items(), columns=['Package', 'Version'])
+# Build and write session info table
+session_info = pd.DataFrame(
+    [('python', platform.python_version())] + list(versions.items()),
+    columns=['Package', 'Version']
+)
 display_table(session_info)
+
+# Write to CSV
+session_info.to_csv('versions.csv', index=False, header=False)
 ```

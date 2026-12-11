@@ -2,13 +2,14 @@ process SDATA_TO_LEGACY_ANNDATA {
     tag "${meta.id}"
     label 'process_single'
 
-    container "community.wave.seqera.io/library/harmonypy_scanorama_gcc_gxx_pruned:95f731fde0b9ddef"
+    container "community.wave.seqera.io/library/bin2cell_harmonypy_scanorama_imagecodecs_pruned:d457f4c6ebb7b325"
 
     input:
-    tuple val(meta), path(sdata)
+    tuple val(meta), path(sdata, arity: '1')
 
     output:
     tuple val(meta), path("${prefix}.h5ad"), emit: adata
+    tuple val(meta), path("layers/*.h5ad") , emit: layers
     path "versions.yml"                    , emit: versions, topic: versions
 
     when:
@@ -22,6 +23,10 @@ process SDATA_TO_LEGACY_ANNDATA {
     prefix = task.ext.prefix ?: "${meta.id}"
     """
     touch ${prefix}.h5ad
-    touch versions.yml
+    mkdir layers
+    touch layers/raw.h5ad
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}": stub
+    END_VERSIONS
     """
 }

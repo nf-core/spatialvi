@@ -16,6 +16,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes
 data using the following steps:
 
 - [Space Ranger](#space-ranger)
+- [Cell segmentation](#cell-segmentation)
 - [FastQC](#fastqc)
 - [Per-sample data](#per-sample-data)
 - [Per-sample reports](#per-sample-reports)
@@ -47,6 +48,27 @@ All files produced by Space Ranger are currently published as output of this
 pipeline, regardless if they're being used downstream or not; you can find more
 information about these files at the [10X website](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/output/overview).
 
+## Cell segmentation
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `<SAMPLE>/segmentation/`
+  - `*_cp_masks.tif`: Label mask from cellpose, on the (optionally downscaled)
+    image.
+  - `*_segmentation.geojson`: Cell polygons in full-resolution image pixels.
+
+</details>
+
+Only produced with `--segmentation_method cellpose`. Space Ranger
+segmentation results are in `<SAMPLE>/spaceranger/outs/segmented_outputs/`.
+
+When a segmentation is used, cells replace bins as the analysis unit. The
+SpatialData objects (see [Integration](#integration)) then also contain the
+bin table as `<SAMPLE>_bin_table`, and the cell polygons as `<SAMPLE>_cells`
+shapes when bins were grouped with bin2cell (otherwise as read from Space
+Ranger's `segmented_outputs/`).
+
 ## FastQC
 
 <details markdown="1">
@@ -72,17 +94,18 @@ content among other metrics.
   - `<SAMPLE>-raw.h5ad`: Raw (unprocessed) data in AnnData format, as extracted
     from the SpatialData object before any downstream analysis.
   - `<SAMPLE>.h5ad`: Processed data in AnnData format, including QC metrics,
-    clustering, differential expression, and spatial analysis results.
+    clustering, differential expression, and spatial analysis results, as well
+    as the raw counts in `adata.layers["raw"]`.
   - `<SAMPLE>_svg.csv`: List of spatially variable genes.
 
 </details>
 
-Data in `.h5ad` formats as processed by the pipeline, which can be
-used for further downstream analyses if desired; unprocessed data is also
-present in these files. It can also be used by the [TissUUmaps](https://tissuumaps.github.io/)
-browser-based tool for visualisation and exploration, allowing you to delve into
-the data in an interactive way. The list of spatially variable genes are added
-as a convenience if you want to explore them in _e.g._ Excel.
+Data in `.h5ad` formats as processed by the pipeline, which can be used for
+further downstream analyses if desired. It can also be used by the
+[TissUUmaps](https://tissuumaps.github.io/) browser-based tool for visualisation
+and exploration, allowing you to delve into the data in an interactive way. The
+list of spatially variable genes are added as a convenience if you want to
+explore them in _e.g._ Excel.
 
 ## Per-sample reports
 
@@ -110,7 +133,10 @@ matrices, and spatially variable gene analysis.
 Integration outputs are only produced when both `--skip_integration` and
 `--skip_downstream` are unset (which is the default). This merges all per-sample
 data and applies batch correction using the selected integration method (Harmony
-or Scanorama).
+or Scanorama). The merged raw counts are normalised again, with the same
+parameters as the per-sample data, and highly variable genes and a PCA are
+computed on the merged data before integration; the highly variable genes are
+selected per sample and ranked by in how many samples they are highly variable.
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -119,8 +145,14 @@ or Scanorama).
   - `merged.zarr`: Merged SpatialData object containing all samples (before
     integration).
   - `<METHOD>.zarr`: Integrated SpatialData object with batch-corrected results.
+    With cell segmentation, both `.zarr` objects also hold each sample's cell
+    shapes and `<SAMPLE>_bin_table` table (see [Cell segmentation](#cell-segmentation)).
   - `<METHOD>.h5ad`: Integrated AnnData object with batch-corrected embeddings
-    and clustering.
+    and clustering. The PCA of the merged data is in `obsm["X_pca_merged"]`,
+    while `obsm["X_pca"]` holds each spot's coordinates in the PCA of its own
+    sample. Only gene annotations that are the same in every sample are kept
+    in `var`; per-sample gene statistics are available in the per-sample
+    output.
 - `integration/reports/`
   - `report-integrated.html`: Integration report with cross-sample comparisons,
     batch mixing assessment, and integrated clustering results.
@@ -152,8 +184,4 @@ or Scanorama).
 
 </details>
 
-[Nextflow](https://www.nextflow.io/docs/latest/tracing.html) provides excellent
-functionality for generating various reports relevant to the running and
-execution of the pipeline. This will allow you to troubleshoot errors with the
-running of the pipeline, and also provide you with other information such as
-launch commands, run times and resource usage.
+[Nextflow](https://docs.seqera.io/platform-cloud/reports/overview) provides excellent functionality for generating various reports relevant to the running and execution of the pipeline. This will allow you to troubleshoot errors with the running of the pipeline, and also provide you with other information such as launch commands, run times and resource usage.

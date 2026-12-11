@@ -2,7 +2,7 @@
     "homo_sapiens - h5ad - wilcoxon": {
         "content": [
             [
-                "versions.yml:md5,5cd8bc30e81999f69e36ed1b0d89b970"
+                "versions.yml:md5,00f6eb8e04107d1fe9a35ba21fc75e70"
             ],
             {
                 "n_obs": 12940,
@@ -10,8 +10,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "clusters",
-                        "sample"
+                        "sample",
+                        "clusters"
                     ]
                 },
                 "var": {
@@ -38,23 +38,25 @@
                 ],
                 "uns": [
                     "clusters",
-                    "leiden",
                     "neighbors",
                     "pca",
                     "rank_genes_groups"
                 ]
-            }
+            },
+            [
+                "rank_genes_groups.pkl"
+            ]
         ],
-        "timestamp": "2026-04-01T18:43:43.425106",
+        "timestamp": "2026-10-12T01:16:11.091588252",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
     "homo_sapiens - h5ad - logreg": {
         "content": [
             [
-                "versions.yml:md5,5cd8bc30e81999f69e36ed1b0d89b970"
+                "versions.yml:md5,00f6eb8e04107d1fe9a35ba21fc75e70"
             ],
             {
                 "n_obs": 12940,
@@ -62,8 +64,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "clusters",
-                        "sample"
+                        "sample",
+                        "clusters"
                     ]
                 },
                 "var": {
@@ -90,16 +92,33 @@
                 ],
                 "uns": [
                     "clusters",
-                    "leiden",
                     "neighbors",
                     "pca",
                     "rank_genes_groups"
                 ]
-            }
+            },
+            [
+                "rank_genes_groups.pkl"
+            ]
         ],
-        "timestamp": "2026-04-01T19:05:22.628685",
+        "timestamp": "2026-10-12T01:20:59.559521159",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - h5ad - wilcoxon - no h5ad output": {
+        "content": [
+            [
+                "versions.yml:md5,00f6eb8e04107d1fe9a35ba21fc75e70"
+            ],
+            [
+                "rank_genes_groups.pkl"
+            ]
+        ],
+        "timestamp": "2026-10-12T01:17:31.489361505",
+        "meta": {
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
@@ -115,7 +134,15 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    [
+                        {
+                            "id": "CytAssist_11mm_FFPE_Human_Glioblastoma_2"
+                        },
+                        "rank_genes_groups.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7faf09c87d0f6a54a70c1bf1ec716ed7"
                 ],
                 "adata": [
                     [
@@ -125,21 +152,29 @@
                         "CytAssist_11mm_FFPE_Human_Glioblastoma_2.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "uns": [
+                    [
+                        {
+                            "id": "CytAssist_11mm_FFPE_Human_Glioblastoma_2"
+                        },
+                        "rank_genes_groups.pkl:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
                 "versions": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "versions.yml:md5,7faf09c87d0f6a54a70c1bf1ec716ed7"
                 ]
             }
         ],
-        "timestamp": "2026-04-01T21:05:02.8784",
+        "timestamp": "2026-11-16T15:10:25.15001999",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.5"
         }
     },
     "homo_sapiens - h5ad - t-test_overstim_var": {
         "content": [
             [
-                "versions.yml:md5,5cd8bc30e81999f69e36ed1b0d89b970"
+                "versions.yml:md5,00f6eb8e04107d1fe9a35ba21fc75e70"
             ],
             {
                 "n_obs": 12940,
@@ -147,8 +182,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "clusters",
-                        "sample"
+                        "sample",
+                        "clusters"
                     ]
                 },
                 "var": {
@@ -175,23 +210,25 @@
                 ],
                 "uns": [
                     "clusters",
-                    "leiden",
                     "neighbors",
                     "pca",
                     "rank_genes_groups"
                 ]
-            }
+            },
+            [
+                "rank_genes_groups.pkl"
+            ]
         ],
-        "timestamp": "2026-04-01T18:50:35.543846",
+        "timestamp": "2026-10-12T01:19:52.863926012",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
     "homo_sapiens - h5ad - t-test": {
         "content": [
             [
-                "versions.yml:md5,5cd8bc30e81999f69e36ed1b0d89b970"
+                "versions.yml:md5,00f6eb8e04107d1fe9a35ba21fc75e70"
             ],
             {
                 "n_obs": 12940,
@@ -199,8 +236,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "clusters",
-                        "sample"
+                        "sample",
+                        "clusters"
                     ]
                 },
                 "var": {
@@ -227,16 +264,18 @@
                 ],
                 "uns": [
                     "clusters",
-                    "leiden",
                     "neighbors",
                     "pca",
                     "rank_genes_groups"
                 ]
-            }
+            },
+            [
+                "rank_genes_groups.pkl"
+            ]
         ],
-        "timestamp": "2026-04-01T18:44:25.651553",
+        "timestamp": "2026-10-12T01:18:41.296120649",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     }

@@ -4,25 +4,30 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { SDATA_READ_VISIUM        } from "../modules/local/sdata/read_visium"
-include { FASTQC                   } from "../modules/nf-core/fastqc"
-include { SCANPY_RANK_GENES_GROUPS } from "../modules/local/scanpy/rank_genes_groups"
-include { SDATA_MERGE              } from "../modules/local/sdata/merge"
-include { SDATA_TO_LEGACY_ANNDATA  } from "../modules/local/sdata/to_legacy_anndata"
-include { MULTIQC                  } from "../modules/nf-core/multiqc"
-include { QUARTONOTEBOOK as REPORT } from "../modules/nf-core/quartonotebook"
-include { SDATA_UPDATE_TABLE       } from "../modules/local/sdata/update_table"
+include { SDATA_READ_VISIUM           } from "../modules/local/sdata/read_visium"
+include { SDATA_BIN_TO_CELL           } from "../modules/local/sdata/bin_to_cell"
+include { FASTQC                      } from "../modules/nf-core/fastqc"
+include { ADATA_EXTEND                } from "../modules/local/adata/extend"
+include { SCANPY_CALCULATE_QC_METRICS } from "../modules/local/scanpy/calculate_qc_metrics"
+include { SCANPY_FILTER               } from "../modules/local/scanpy/filter"
+include { SCANPY_RANK_GENES_GROUPS    } from "../modules/local/scanpy/rank_genes_groups"
+include { SDATA_MERGE                 } from "../modules/local/sdata/merge"
+include { SDATA_TO_LEGACY_ANNDATA     } from "../modules/local/sdata/to_legacy_anndata"
+include { MULTIQC                     } from "../modules/nf-core/multiqc"
+include { QUARTO_NOTEBOOK as REPORT   } from "../modules/nf-core/quarto/notebook"
+include { SDATA_UPDATE_TABLE          } from "../modules/local/sdata/update_table"
 
-include { INPUT_CHECK              } from "../subworkflows/local/input_check"
-include { SPACERANGER              } from "../subworkflows/local/spaceranger"
-include { PREPROCESSING            } from "../subworkflows/local/preprocessing"
-include { CLUSTERING               } from "../subworkflows/local/clustering"
-include { SPATIAL                  } from "../subworkflows/local/spatial"
-include { INTEGRATION              } from "../subworkflows/local/integration"
-include { paramsSummaryMultiqc     } from "../subworkflows/nf-core/utils_nfcore_pipeline"
-include { paramsSummaryMap         } from "plugin/nf-schema"
-include { softwareVersionsToYAML   } from "../subworkflows/nf-core/utils_nfcore_pipeline"
-include { methodsDescriptionText   } from "../subworkflows/local/utils_nfcore_spatialvi_pipeline"
+include { INPUT_CHECK                 } from "../subworkflows/local/input_check"
+include { SEGMENTATION                } from "../subworkflows/local/segmentation"
+include { SPACERANGER                 } from "../subworkflows/local/spaceranger"
+include { PREPROCESSING               } from "../subworkflows/local/preprocessing"
+include { CLUSTERING                  } from "../subworkflows/local/clustering"
+include { SPATIAL                     } from "../subworkflows/local/spatial"
+include { INTEGRATION                 } from "../subworkflows/local/integration"
+include { paramsSummaryMultiqc        } from "../subworkflows/nf-core/utils_nfcore_pipeline"
+include { paramsSummaryMap            } from "plugin/nf-schema"
+include { softwareVersionsToYAML      } from "../subworkflows/nf-core/utils_nfcore_pipeline"
+include { methodsDescriptionText      } from "../subworkflows/local/utils_nfcore_spatialvi_pipeline"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -37,6 +42,8 @@ workflow SPATIALVI {
     spaceranger_reference          //     dir: /path/to/reference
     spaceranger_probeset           //    file: /path/to/csv
     hd_bin_size                    // integer: Bin size for Visium HD
+    segmentation_method            //  string: Cell segmentation method (Visium HD)
+    segmentation_downscale         // integer: Downscale factor of the image for segmentation
     skip_downstream                // boolean: Whether to skip downstream steps or not
     qc_min_counts                  // integer: Minimum UMIs per spot
     qc_min_genes                   // integer: Minimum genes per spot
@@ -65,7 +72,6 @@ workflow SPATIALVI {
     multiqc_config                 //    file: /path/to/multiqc/config
     multiqc_logo                   //    file: /path/to/multiqc/logo
     multiqc_methods_description    //    file: /path/to/multiqc/description
-    outdir                         //     dir: /path/to/output/directory
 
     main:
 
@@ -81,8 +87,33 @@ workflow SPATIALVI {
     //
     INPUT_CHECK (
         samplesheet,
-        hd_bin_size
+        hd_bin_size,
+        segmentation_method
     )
+    ch_spaceranger_input = INPUT_CHECK.out.ch_spaceranger_input
+    ch_downstream_input  = INPUT_CHECK.out.ch_downstream_input
+
+    //
+    // SUBWORKFLOW: Cell segmentation of the tissue image (Visium HD)
+    //
+    ch_segmentation         = INPUT_CHECK.out.ch_segmentation_file
+    ch_segmentation_mask    = channel.empty()
+    ch_segmentation_geojson = channel.empty()
+    if (segmentation_method == 'cellpose') {
+        SEGMENTATION (
+            INPUT_CHECK.out.ch_image,
+            segmentation_downscale
+        )
+        ch_segmentation         = ch_segmentation.mix ( SEGMENTATION.out.geojson )
+        ch_segmentation_mask    = SEGMENTATION.out.mask
+        ch_segmentation_geojson = SEGMENTATION.out.geojson
+    }
+
+    // Attach the segmentation, or an empty list for samples without one
+    ch_spaceranger_input = ch_spaceranger_input
+        .join ( ch_segmentation, remainder: true )  // Space Ranger waits for the segmentation it is given
+        .filter { it -> it[1] != null }  // drop segmentation-only rows
+        .map { it -> it[0..-2] + [it[-1] ?: []] }
 
     //
     // MODULE: FastQC
@@ -93,12 +124,13 @@ workflow SPATIALVI {
     )
     ch_multiqc_files = ch_multiqc_files
         .mix(FASTQC.out.zip.collect { it -> it[1] })
+    ch_fastqc = FASTQC.out.html.join(FASTQC.out.zip)
 
     //
     // SUBWORKFLOW: Space Ranger raw data processing
     //
     SPACERANGER (
-        INPUT_CHECK.out.ch_spaceranger_input,
+        ch_spaceranger_input,
         spaceranger_reference,
         spaceranger_probeset,
     )
@@ -108,18 +140,35 @@ workflow SPATIALVI {
     //
     // MODULE: Read ST data and save as SpatialData
     //
-    ch_spaceranger_dir = INPUT_CHECK.out.ch_downstream_input
+    ch_spaceranger_dir = ch_downstream_input
         .mix(SPACERANGER.out.sr_dir)
     SDATA_READ_VISIUM (
-        ch_spaceranger_dir,
+        ch_spaceranger_dir.map { meta, dir -> [meta, dir, meta.cells && !meta.bin_to_cell] },
         hd_bin_size
     )
-    ch_sdata_raw = SDATA_READ_VISIUM.out.sdata
+
+    //
+    // MODULE: Group Visium HD bins into cells for processed data with a
+    // segmentation from cellpose or the samplesheet
+    //
+    ch_sdata = SDATA_READ_VISIUM.out.sdata
+        .branch { meta, _zarr ->
+            bin_to_cell: meta.bin_to_cell
+            other: true
+        }
+    SDATA_BIN_TO_CELL (
+        ch_sdata.bin_to_cell
+            .join ( ch_downstream_input.filter { meta, _dir -> meta.bin_to_cell }, failOnMismatch: true )
+            .join ( ch_segmentation.filter { meta, _seg -> meta.bin_to_cell }, failOnMismatch: true ),
+        hd_bin_size
+    )
+    ch_sdata_raw = ch_sdata.other.mix(SDATA_BIN_TO_CELL.out.sdata)
 
     // =========================================================================
     // PER-SAMPLE ANALYSES
     // =========================================================================
 
+    ch_adata_raw          = channel.empty()
     ch_adata              = channel.empty()
     ch_svg_csv            = channel.empty()
     ch_sdata_output       = channel.empty()
@@ -127,6 +176,7 @@ workflow SPATIALVI {
     ch_report_notebook    = channel.empty()
     ch_report_params_yaml = channel.empty()
     ch_report_artifacts   = channel.empty()
+    ch_report_extensions  = channel.empty()
 
     if (!skip_downstream) {
 
@@ -136,31 +186,49 @@ workflow SPATIALVI {
         SDATA_TO_LEGACY_ANNDATA (
             ch_sdata_raw
         )
+        ch_adata_raw = SDATA_TO_LEGACY_ANNDATA.out.adata
 
         //
-        // SUBWORKFLOW: Pre-processing
+        // MODULE: Calculate quality control metrics
         //
-        PREPROCESSING (
+        SCANPY_CALCULATE_QC_METRICS (
             SDATA_TO_LEGACY_ANNDATA.out.adata,
+            true // write_adata
+        )
+
+        //
+        // MODULE: Filtering
+        //
+        SCANPY_FILTER (
+            SCANPY_CALCULATE_QC_METRICS.out.adata,
             qc_min_counts,
             qc_min_genes,
             qc_min_spots,
             qc_mito_threshold,
             qc_ribo_threshold,
-            qc_hb_threshold,
+            qc_hb_threshold
+        )
+        ch_multiqc_files = ch_multiqc_files
+            .mix(SCANPY_FILTER.out.stats.collect { it -> it[1] })
+
+        //
+        // SUBWORKFLOW: Pre-processing
+        //
+        PREPROCESSING (
+            SCANPY_FILTER.out.adata,
             normalize_target_sum,
             n_highly_variable_genes,
             hvg_flavor,
+            '',     // hvg_batch_key
             n_principal_components,
-            pca_use_highly_variable
+            pca_use_highly_variable,
+            'X_pca' // pca_key_added
         )
-        ch_multiqc_files = ch_multiqc_files
-            .mix(PREPROCESSING.out.filter_stats.collect { it -> it[1] })
 
         //
         // SUBWORKFLOW: Clustering
         //
-        use_rep = ''
+        use_rep = 'X_pca'
         umap_key_added = 'X_umap'
         leiden_key_added = 'clusters'
         CLUSTERING (
@@ -182,7 +250,8 @@ workflow SPATIALVI {
         SCANPY_RANK_GENES_GROUPS (
             CLUSTERING.out.adata,
             rank_genes_group_by,
-            rank_genes_method
+            rank_genes_method,
+            true // write_adata
         )
 
         //
@@ -198,11 +267,28 @@ workflow SPATIALVI {
         ch_svg_csv = SPATIAL.out.svg_csv
 
         //
+        // MODULE: Extend processed AnnData with raw counts as a layer
+        //
+        ch_extend = ch_adata
+            .join(SDATA_TO_LEGACY_ANNDATA.out.layers)
+            .map { meta, base, layers ->
+                [
+                    meta, base, [], [], [], [], [], [], layers
+                ]
+            }
+        ADATA_EXTEND (
+            ch_extend,
+            true, // align
+            false // overwrite
+        )
+        ch_adata = ADATA_EXTEND.out.adata
+
+        //
         // MODULE: Update SpatialData with AnnData results
         //
         SDATA_UPDATE_TABLE (
             ch_sdata_raw.join(ch_adata),
-            ''
+            '' // library_key
         )
         ch_sdata_output = SDATA_UPDATE_TABLE.out.sdata
 
@@ -235,6 +321,7 @@ workflow SPATIALVI {
         ch_report_notebook    = REPORT.out.notebook
         ch_report_params_yaml = REPORT.out.params_yaml
         ch_report_artifacts   = REPORT.out.artifacts
+        ch_report_extensions  = REPORT.out.extensions
 
     } else {
         ch_sdata_output = ch_sdata_raw
@@ -261,6 +348,7 @@ workflow SPATIALVI {
     ch_integration_notebook    = channel.empty()
     ch_integration_params_yaml = channel.empty()
     ch_integration_artifacts   = channel.empty()
+    ch_integration_extensions  = channel.empty()
     ch_sdata_integrated        = channel.empty()
     ch_adata_integrated        = channel.empty()
 
@@ -272,6 +360,11 @@ workflow SPATIALVI {
             ch_sdata_merged,
             ch_adata,
             integration_method,
+            normalize_target_sum,
+            n_highly_variable_genes,
+            hvg_flavor,
+            n_principal_components,
+            pca_use_highly_variable,
             n_neighbors,
             neighbors_n_pcs,
             umap_min_dist,
@@ -282,6 +375,7 @@ workflow SPATIALVI {
         ch_integration_notebook    = INTEGRATION.out.notebook
         ch_integration_params_yaml = INTEGRATION.out.params_yaml
         ch_integration_artifacts   = INTEGRATION.out.artifacts
+        ch_integration_extensions  = INTEGRATION.out.extensions
         ch_sdata_integrated        = INTEGRATION.out.sdata
         ch_adata_integrated        = INTEGRATION.out.adata
     }
@@ -313,7 +407,6 @@ workflow SPATIALVI {
     def ch_collated_versions = softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
         .mix(topic_versions_string)
         .collectFile(
-            storeDir: "${outdir}/pipeline_info",
             name: 'nf_core_'  +  'spatialvi_software_'  + 'mqc_'  + 'versions.yml',
             sort: true,
             newLine: true
@@ -345,15 +438,30 @@ workflow SPATIALVI {
             ]
         }
     )
+    ch_multiqc_files = MULTIQC.out.report
+        .mix(MULTIQC.out.data, MULTIQC.out.plots)
+        .map { _meta, multiqc_file -> multiqc_file }
+    ch_multiqc_report = MULTIQC.out.report.toList()
 
     emit:
+    // Input and reference outputs
+    untar                   = INPUT_CHECK.out.ch_untar   // channel: [ meta, dir ]
+    reference_dir           = SPACERANGER.out.ref_dir    // channel: [ meta, dir ]
+
+    // Preprocessing outputs
+    fastqc                  = ch_fastqc                  // channel: [ meta, html, zip ]
+    spaceranger_dir         = SPACERANGER.out.sr_dir     // channel: [ meta, dir ]
+    segmentation_mask       = ch_segmentation_mask       // channel: [ meta, tif ]
+    segmentation_geojson    = ch_segmentation_geojson    // channel: [ meta, geojson ]
+
     // SpatialData outputs
     sdata_raw               = ch_sdata_raw               // channel: [ meta, zarr ]
     sdata                   = ch_sdata_output            // channel: [ meta, zarr ]
     sdata_merged            = ch_sdata_merged            // channel: [ zarr ]
-    sdata_integrated        = ch_sdata_integrated        // channel: [ zarr ]
+    sdata_integrated        = ch_sdata_integrated        // channel: [ meta, zarr ]
 
     // AnnData outputs
+    adata_raw               = ch_adata_raw               // channel: [ meta, h5ad ]
     adata                   = ch_adata                   // channel: [ meta, h5ad ]
     adata_integrated        = ch_adata_integrated        // channel: [ h5ad ]
 
@@ -361,7 +469,8 @@ workflow SPATIALVI {
     report_html             = ch_report_html             // channel: [ meta, html ]
     report_notebook         = ch_report_notebook         // channel: [ meta, qmd ]
     report_params_yaml      = ch_report_params_yaml      // channel: [ meta, yml ]
-    report_artifacts        = ch_report_artifacts        // channel: [ meta, dir ]
+    report_artifacts        = ch_report_artifacts        // channel: [ meta, [ files ] ]
+    report_extensions       = ch_report_extensions       // channel: [ meta, dir ]
 
     // SVG results
     svg_csv                 = ch_svg_csv                 // channel: [ meta, csv ]
@@ -370,10 +479,15 @@ workflow SPATIALVI {
     integration_html        = ch_integration_html        // channel: [ meta, html ]
     integration_notebook    = ch_integration_notebook    // channel: [ meta, qmd ]
     integration_params_yaml = ch_integration_params_yaml // channel: [ meta, yml ]
-    integration_artifacts   = ch_integration_artifacts   // channel: [ meta, dir ]
+    integration_artifacts   = ch_integration_artifacts   // channel: [ meta, [ files ] ]
+    integration_extensions  = ch_integration_extensions  // channel: [ meta, dir ]
+
+    // Software versions
+    versions                = ch_collated_versions       // channel: [ yml ]
 
     // MultiQC
-    multiqc_report          = MULTIQC.out.report.toList() // channel: [ html ]
+    multiqc_report          = ch_multiqc_report          // channel: [ html ]
+    multiqc_files           = ch_multiqc_files           // channel: [ html | dir ]
 }
 
 /*

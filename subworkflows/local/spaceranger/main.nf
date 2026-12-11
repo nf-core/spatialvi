@@ -18,13 +18,15 @@ workflow SPACERANGER {
     // Reference files
     //
     ch_reference = channel.empty()
+    ch_reference_untar = channel.empty()
     if (spaceranger_reference ==~ /.*\.tar\.gz$/) {
         ref_file = file(spaceranger_reference)
         SPACERANGER_UNTAR_REFERENCE ([
             [id: "reference"],
             ref_file
         ])
-        ch_reference = SPACERANGER_UNTAR_REFERENCE.out.untar.map({_meta, ref -> ref})
+        ch_reference_untar = SPACERANGER_UNTAR_REFERENCE.out.untar
+        ch_reference = ch_reference_untar.map({ _meta, ref -> ref })
     } else {
         ch_reference = file ( spaceranger_reference, type: "dir", checkIfExists: true )
     }
@@ -49,5 +51,6 @@ workflow SPACERANGER {
     )
 
     emit:
-    sr_dir = SPACERANGER_COUNT.out.outs // channel: [ meta, dir ]
+    sr_dir  = SPACERANGER_COUNT.out.outs // channel: [ meta, dir ]
+    ref_dir = ch_reference_untar         // channel: [ meta, dir ]
 }

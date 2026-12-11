@@ -34,6 +34,13 @@ artifact_dir = "artifacts" # Parameter: artifact directory
 import os
 os.environ["KMP_AFFINITY"] = "disabled"
 
+# Keep caches in the task's work directory, which is always writable and
+# private to the task
+os.environ["NUMBA_CACHE_DIR"] = os.path.join(os.getcwd(), ".cache", "numba")
+os.environ["MPLCONFIGDIR"] = os.path.join(os.getcwd(), ".cache", "matplotlib")
+os.environ["XDG_CACHE_HOME"] = os.path.join(os.getcwd(), ".cache")
+
+import platform
 import importlib.metadata
 
 import numpy as np
@@ -352,7 +359,8 @@ display(Markdown("\n".join(summary_sections)))
 
 # Session info
 
-```{python session-info}
+```{python package-versions}
+# Build list of package versions
 packages = ['scanpy', 'squidpy', 'spatialdata', 'anndata', 'numpy', 'pandas',
     'matplotlib']
 versions = {}
@@ -362,6 +370,13 @@ for pkg in packages:
     except Exception:
         pass
 
-session_info = pd.DataFrame(versions.items(), columns=['Package', 'Version'])
+# Build and write session info table
+session_info = pd.DataFrame(
+    [('python', platform.python_version())] + list(versions.items()),
+    columns=['Package', 'Version']
+)
 display_table(session_info)
+
+# Write to CSV
+session_info.to_csv('versions.csv', index=False, header=False)
 ```

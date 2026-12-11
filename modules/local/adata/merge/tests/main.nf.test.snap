@@ -2,7 +2,7 @@
     "homo_sapiens - h5ad - inner": {
         "content": [
             [
-                "versions.yml:md5,000ad1cdc4326c1b33c0fbd3557056f5"
+                "versions.yml:md5,c4c576f638087d2747ca53e757d5652d"
             ],
             {
                 "n_obs": 20313,
@@ -10,8 +10,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "library_id",
-                        "sample"
+                        "sample",
+                        "library_id"
                     ]
                 },
                 "var": {
@@ -36,20 +36,20 @@
                     
                 ],
                 "uns": [
-                    "merge"
+                    
                 ]
             }
         ],
-        "timestamp": "2026-04-02T10:41:33.47426",
+        "timestamp": "2026-10-12T00:54:03.244702802",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
-    "homo_sapiens - h5ad - preserve var data": {
+    "homo_sapiens - h5ad - per-sample var columns": {
         "content": [
             [
-                "versions.yml:md5,000ad1cdc4326c1b33c0fbd3557056f5"
+                "versions.yml:md5,c4c576f638087d2747ca53e757d5652d"
             ],
             {
                 "n_obs": 20313,
@@ -57,14 +57,28 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "library_id",
-                        "sample"
+                        "sample",
+                        "n_genes_by_counts",
+                        "total_counts",
+                        "pct_counts_in_top_50_genes",
+                        "pct_counts_in_top_100_genes",
+                        "pct_counts_in_top_200_genes",
+                        "pct_counts_in_top_500_genes",
+                        "total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "pct_counts_hb",
+                        "pct_counts_mt",
+                        "total_counts_mt",
+                        "library_id"
                     ]
                 },
                 "var": {
                     "index": "_index",
                     "columns": [
-                        
+                        "mt",
+                        "ribo",
+                        "hb"
                     ]
                 },
                 "layers": [
@@ -83,13 +97,13 @@
                     
                 ],
                 "uns": [
-                    "merge"
+                    
                 ]
             }
         ],
-        "timestamp": "2026-04-02T10:41:55.731015",
+        "timestamp": "2026-10-12T00:54:39.639479752",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
@@ -100,26 +114,26 @@
                     "merged.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "versions.yml:md5,10a1fa1aac5fd23d2903af8419b1b0b3"
                 ],
                 "adata": [
                     "merged.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "versions.yml:md5,10a1fa1aac5fd23d2903af8419b1b0b3"
                 ]
             }
         ],
-        "timestamp": "2026-04-01T18:56:30.816943",
+        "timestamp": "2026-11-16T15:03:55.516936408",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.5"
         }
     },
     "homo_sapiens - zarr - preserve spatial data": {
         "content": [
             [
-                "versions.yml:md5,000ad1cdc4326c1b33c0fbd3557056f5"
+                "versions.yml:md5,c4c576f638087d2747ca53e757d5652d"
             ],
             {
                 "n_obs": 22794,
@@ -127,22 +141,24 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "array_col",
-                        "array_row",
                         "in_tissue",
-                        "library_id",
+                        "array_row",
+                        "array_col",
+                        "spot_id",
                         "region",
-                        "spot_id"
+                        "library_id"
                     ]
                 },
                 "var": {
                     "index": "_index",
                     "columns": [
-                        
+                        "gene_ids",
+                        "feature_types",
+                        "genome"
                     ]
                 },
                 "layers": [
-                    "raw"
+                    
                 ],
                 "obsm": [
                     "spatial"
@@ -157,21 +173,20 @@
                     
                 ],
                 "uns": [
-                    "merge",
                     "spatial"
                 ]
             }
         ],
-        "timestamp": "2026-04-02T10:42:20.358236",
+        "timestamp": "2026-10-12T00:55:02.586410158",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
     "homo_sapiens - h5ad - outer": {
         "content": [
             [
-                "versions.yml:md5,000ad1cdc4326c1b33c0fbd3557056f5"
+                "versions.yml:md5,c4c576f638087d2747ca53e757d5652d"
             ],
             {
                 "n_obs": 20313,
@@ -179,8 +194,8 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "library_id",
-                        "sample"
+                        "sample",
+                        "library_id"
                     ]
                 },
                 "var": {
@@ -205,13 +220,13 @@
                     
                 ],
                 "uns": [
-                    "merge"
+                    
                 ]
             }
         ],
-        "timestamp": "2026-04-02T10:41:44.991457",
+        "timestamp": "2026-10-12T00:54:12.445330999",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     }

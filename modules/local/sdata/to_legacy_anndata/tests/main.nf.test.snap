@@ -2,7 +2,7 @@
     "homo_sapiens - zarr": {
         "content": [
             [
-                "versions.yml:md5,f06afd6f97a6444b6f887d36e397792b"
+                "versions.yml:md5,bf649f086c4f68367bb4da8e41601148"
             ],
             {
                 "n_obs": 11397,
@@ -10,23 +10,23 @@
                 "obs": {
                     "index": "_index",
                     "columns": [
-                        "array_col",
-                        "array_row",
                         "in_tissue",
-                        "region",
-                        "spot_id"
+                        "array_row",
+                        "array_col",
+                        "spot_id",
+                        "region"
                     ]
                 },
                 "var": {
                     "index": "_index",
                     "columns": [
-                        "feature_types",
                         "gene_ids",
+                        "feature_types",
                         "genome"
                     ]
                 },
                 "layers": [
-                    "raw"
+                    
                 ],
                 "obsm": [
                     "spatial"
@@ -47,11 +47,45 @@
                     "spatialdata_attrs",
                     "table_name"
                 ]
+            },
+            {
+                "n_obs": 11397,
+                "n_vars": 19023,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
             }
         ],
-        "timestamp": "2026-03-30T16:33:30.157422",
+        "timestamp": "2026-10-12T01:28:04.852682346",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.4",
             "nextflow": "25.10.4"
         }
     },
@@ -67,7 +101,15 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    [
+                        {
+                            "id": "CytAssist_11mm_FFPE_Human_Glioblastoma_2"
+                        },
+                        "raw.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,aeca95cb1fad55ff1aeff72bf507859e"
                 ],
                 "adata": [
                     [
@@ -77,15 +119,23 @@
                         "CytAssist_11mm_FFPE_Human_Glioblastoma_2.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "layers": [
+                    [
+                        {
+                            "id": "CytAssist_11mm_FFPE_Human_Glioblastoma_2"
+                        },
+                        "raw.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
                 "versions": [
-                    "versions.yml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "versions.yml:md5,aeca95cb1fad55ff1aeff72bf507859e"
                 ]
             }
         ],
-        "timestamp": "2026-04-01T20:53:13.597475",
+        "timestamp": "2026-11-16T15:05:36.080079948",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.5"
         }
     }
 }

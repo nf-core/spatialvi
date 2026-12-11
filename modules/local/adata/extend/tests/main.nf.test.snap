@@ -1,0 +1,777 @@
+{
+    "homo_sapiens - pkl - index mismatch reindexed with missing entries": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:49:26.6561249",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - spatial obsp and uns": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 11397,
+                "n_vars": 19023,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "in_tissue",
+                        "array_row",
+                        "array_col",
+                        "spot_id",
+                        "region"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "gene_ids",
+                        "feature_types",
+                        "genome"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    "spatial"
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    "spatial_connectivities",
+                    "spatial_distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "coordinate_system",
+                    "moranI",
+                    "sample_id",
+                    "spatial",
+                    "spatial_neighbors",
+                    "spatialdata_attrs",
+                    "table_name"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:30:54.148960162",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - h5ad - layers aligned": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 834,
+                "n_vars": 3580,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "in_tissue",
+                        "array_row",
+                        "array_col",
+                        "spot_id",
+                        "region",
+                        "n_genes_by_counts",
+                        "total_counts",
+                        "pct_counts_in_top_50_genes",
+                        "pct_counts_in_top_100_genes",
+                        "pct_counts_in_top_200_genes",
+                        "pct_counts_in_top_500_genes",
+                        "pct_counts_mt",
+                        "total_counts_mt",
+                        "pct_counts_ribo",
+                        "total_counts_ribo",
+                        "pct_counts_hb",
+                        "total_counts_hb",
+                        "n_counts",
+                        "n_genes"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "gene_ids",
+                        "feature_types",
+                        "genome",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    "raw"
+                ],
+                "obsm": [
+                    "spatial"
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "coordinate_system",
+                    "sample_id",
+                    "spatial",
+                    "spatialdata_attrs",
+                    "table_name"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:51:19.04851725",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - obs and var": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "n_genes_by_counts",
+                        "total_counts",
+                        "pct_counts_in_top_500_genes",
+                        "pct_counts_in_top_200_genes",
+                        "pct_counts_in_top_100_genes",
+                        "pct_counts_in_top_50_genes",
+                        "total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "pct_counts_hb"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:07:41.185927259",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - obsp and uns": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    "X_pca"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    "connectivities",
+                    "distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "neighbors",
+                    "pca"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:06:39.961708237",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - key collision allowed": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "clusters"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    "X_pca"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    "connectivities",
+                    "distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "clusters",
+                    "neighbors",
+                    "pca"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:17:33.020582272",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - duplicate names strict": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "n_genes_by_counts",
+                        "total_counts",
+                        "pct_counts_in_top_500_genes",
+                        "pct_counts_in_top_200_genes",
+                        "pct_counts_in_top_100_genes",
+                        "pct_counts_in_top_50_genes",
+                        "total_counts_mt",
+                        "pct_counts_mt",
+                        "total_counts_ribo",
+                        "pct_counts_ribo",
+                        "total_counts_hb",
+                        "pct_counts_hb"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "mt",
+                        "ribo",
+                        "hb",
+                        "n_cells_by_counts",
+                        "mean_counts",
+                        "pct_dropout_by_counts",
+                        "total_counts"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:50:20.195593324",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - obsm, varm and uns": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    "X_pca"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "pca"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:04:30.845187214",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - uns from several modules": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 11397,
+                "n_vars": 19023,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "in_tissue",
+                        "array_row",
+                        "array_col",
+                        "spot_id",
+                        "region",
+                        "clusters"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "gene_ids",
+                        "feature_types",
+                        "genome"
+                    ]
+                },
+                "layers": [
+                    
+                ],
+                "obsm": [
+                    "X_pca",
+                    "spatial"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    "connectivities",
+                    "distances",
+                    "spatial_connectivities",
+                    "spatial_distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "clusters",
+                    "clusters_interactions",
+                    "clusters_nhood_enrichment",
+                    "coordinate_system",
+                    "neighbors",
+                    "pca",
+                    "rank_genes_groups",
+                    "sample_id",
+                    "spatial",
+                    "spatial_neighbors",
+                    "spatialdata_attrs",
+                    "table_name"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:42:34.804172326",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - index mismatch reindexed": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 5756,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "n_counts",
+                        "n_genes",
+                        "clusters"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "n_cells"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    "X_pca"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    "connectivities",
+                    "distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "clusters",
+                    "neighbors",
+                    "pca"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:25:26.036056365",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - pkl - var and uns": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols",
+                        "highly_variable",
+                        "means",
+                        "dispersions",
+                        "dispersions_norm"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "hvg",
+                    "log1p"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:09:21.878197753",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "homo_sapiens - h5ad - layers strict": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 11397,
+                "n_vars": 19023,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "in_tissue",
+                        "array_row",
+                        "array_col",
+                        "spot_id",
+                        "region"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "gene_ids",
+                        "feature_types",
+                        "genome"
+                    ]
+                },
+                "layers": [
+                    "raw"
+                ],
+                "obsm": [
+                    "spatial"
+                ],
+                "varm": [
+                    
+                ],
+                "obsp": [
+                    
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "coordinate_system",
+                    "sample_id",
+                    "spatial",
+                    "spatialdata_attrs",
+                    "table_name"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:52:36.814232873",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "SRR28679756"
+                        },
+                        "SRR28679756.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,5e38cff761b092d173db93f2d2e2cdbf"
+                ],
+                "adata": [
+                    [
+                        {
+                            "id": "SRR28679756"
+                        },
+                        "SRR28679756.h5ad:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,5e38cff761b092d173db93f2d2e2cdbf"
+                ]
+            }
+        ],
+        "timestamp": "2026-11-16T15:31:13.467058938",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "homo_sapiens - pkl - obs and uns": {
+        "content": [
+            [
+                "versions.yml:md5,bc92d0acd4cc763dc7445b12d09a9338"
+            ],
+            {
+                "n_obs": 12940,
+                "n_vars": 9887,
+                "obs": {
+                    "index": "_index",
+                    "columns": [
+                        "sample",
+                        "clusters"
+                    ]
+                },
+                "var": {
+                    "index": "_index",
+                    "columns": [
+                        "symbols"
+                    ]
+                },
+                "layers": [
+                    "counts"
+                ],
+                "obsm": [
+                    "X_pca"
+                ],
+                "varm": [
+                    "PCs"
+                ],
+                "obsp": [
+                    "connectivities",
+                    "distances"
+                ],
+                "varp": [
+                    
+                ],
+                "uns": [
+                    "clusters",
+                    "neighbors",
+                    "pca"
+                ]
+            }
+        ],
+        "timestamp": "2026-10-12T00:03:44.688239866",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
