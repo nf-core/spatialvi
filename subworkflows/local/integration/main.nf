@@ -151,4 +151,5 @@ workflow INTEGRATION {
     notebook    = REPORT_INTEGRATED.out.notebook    // channel: [ meta, qmd ]
     params_yaml = REPORT_INTEGRATED.out.params_yaml // channel: [ meta, yml ]
     artifacts   = REPORT_INTEGRATED.out.artifacts   // channel: [ meta, dir ]
+    extensions  = REPORT_INTEGRATED.out.extensions  // channel: [ meta, dir ]
 }

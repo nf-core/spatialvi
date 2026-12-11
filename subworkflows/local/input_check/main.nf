@@ -64,6 +64,10 @@ workflow INPUT_CHECK {
     ch_downstream_input = ch_downstream_combined
         .map { it -> check_downstream_dir(it, hd_bin_size, segmentation_method) }
 
+    // Mix extracted tarballs from both input modes for outputs
+    ch_untar = UNTAR_SPACERANGER_INPUT.out.untar
+        .mix ( UNTAR_DOWNSTREAM_INPUT.out.untar )
+
     // Tissue images from both input modes
     ch_image = ch_spaceranger_input
         .map { it -> [it[0], it[2]] }
@@ -78,6 +82,7 @@ workflow INPUT_CHECK {
         .filter { _meta, segmentation -> segmentation as boolean }
 
     emit:
+    ch_untar               // channel: [ val(meta), dir ]
     ch_spaceranger_input   // channel: [ val(meta), [ st data ] ]
     ch_downstream_input    // channel: [ val(meta), [ st data ] ]
     ch_image               // channel: [ val(meta), image ]
@@ -120,7 +125,7 @@ def check_downstream_dir(input, hd_bin_size, segmentation_method) {
         "tissue_hires_image.png",
         "tissue_lowres_image.png"
     ]
-    def dir_file_objs = file("${spaceranger_dir}/**")
+    def dir_file_objs = files("${spaceranger_dir}/**")
     def classic_files_present = classic_required_files
         .every { f -> dir_file_objs*.name.contains(f) }
 

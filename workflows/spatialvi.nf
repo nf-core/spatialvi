@@ -72,7 +72,6 @@ workflow SPATIALVI {
     multiqc_config                 //    file: /path/to/multiqc/config
     multiqc_logo                   //    file: /path/to/multiqc/logo
     multiqc_methods_description    //    file: /path/to/multiqc/description
-    outdir                         //     dir: /path/to/output/directory
 
     main:
 
@@ -97,13 +96,17 @@ workflow SPATIALVI {
     //
     // SUBWORKFLOW: Cell segmentation of the tissue image (Visium HD)
     //
-    ch_segmentation = INPUT_CHECK.out.ch_segmentation_file
+    ch_segmentation         = INPUT_CHECK.out.ch_segmentation_file
+    ch_segmentation_mask    = channel.empty()
+    ch_segmentation_geojson = channel.empty()
     if (segmentation_method == 'cellpose') {
         SEGMENTATION (
             INPUT_CHECK.out.ch_image,
             segmentation_downscale
         )
-        ch_segmentation = ch_segmentation.mix ( SEGMENTATION.out.geojson )
+        ch_segmentation         = ch_segmentation.mix ( SEGMENTATION.out.geojson )
+        ch_segmentation_mask    = SEGMENTATION.out.mask
+        ch_segmentation_geojson = SEGMENTATION.out.geojson
     }
 
     // Attach the segmentation, or an empty list for samples without one
@@ -121,6 +124,7 @@ workflow SPATIALVI {
     )
     ch_multiqc_files = ch_multiqc_files
         .mix(FASTQC.out.zip.collect { it -> it[1] })
+    ch_fastqc = FASTQC.out.html.join(FASTQC.out.zip)
 
     //
     // SUBWORKFLOW: Space Ranger raw data processing
@@ -164,6 +168,7 @@ workflow SPATIALVI {
     // PER-SAMPLE ANALYSES
     // =========================================================================
 
+    ch_adata_raw          = channel.empty()
     ch_adata              = channel.empty()
     ch_svg_csv            = channel.empty()
     ch_sdata_output       = channel.empty()
@@ -171,6 +176,7 @@ workflow SPATIALVI {
     ch_report_notebook    = channel.empty()
     ch_report_params_yaml = channel.empty()
     ch_report_artifacts   = channel.empty()
+    ch_report_extensions  = channel.empty()
 
     if (!skip_downstream) {
 
@@ -180,6 +186,7 @@ workflow SPATIALVI {
         SDATA_TO_LEGACY_ANNDATA (
             ch_sdata_raw
         )
+        ch_adata_raw = SDATA_TO_LEGACY_ANNDATA.out.adata
 
         //
         // MODULE: Calculate quality control metrics
@@ -314,6 +321,7 @@ workflow SPATIALVI {
         ch_report_notebook    = REPORT.out.notebook
         ch_report_params_yaml = REPORT.out.params_yaml
         ch_report_artifacts   = REPORT.out.artifacts
+        ch_report_extensions  = REPORT.out.extensions
 
     } else {
         ch_sdata_output = ch_sdata_raw
@@ -340,6 +348,7 @@ workflow SPATIALVI {
     ch_integration_notebook    = channel.empty()
     ch_integration_params_yaml = channel.empty()
     ch_integration_artifacts   = channel.empty()
+    ch_integration_extensions  = channel.empty()
     ch_sdata_integrated        = channel.empty()
     ch_adata_integrated        = channel.empty()
 
@@ -366,6 +375,7 @@ workflow SPATIALVI {
         ch_integration_notebook    = INTEGRATION.out.notebook
         ch_integration_params_yaml = INTEGRATION.out.params_yaml
         ch_integration_artifacts   = INTEGRATION.out.artifacts
+        ch_integration_extensions  = INTEGRATION.out.extensions
         ch_sdata_integrated        = INTEGRATION.out.sdata
         ch_adata_integrated        = INTEGRATION.out.adata
     }
@@ -397,7 +407,6 @@ workflow SPATIALVI {
     def ch_collated_versions = softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
         .mix(topic_versions_string)
         .collectFile(
-            storeDir: "${outdir}/pipeline_info",
             name: 'nf_core_'  +  'spatialvi_software_'  + 'mqc_'  + 'versions.yml',
             sort: true,
             newLine: true
@@ -429,15 +438,30 @@ workflow SPATIALVI {
             ]
         }
     )
+    ch_multiqc_files = MULTIQC.out.report
+        .mix(MULTIQC.out.data, MULTIQC.out.plots)
+        .map { _meta, multiqc_file -> multiqc_file }
+    ch_multiqc_report = MULTIQC.out.report.toList()
 
     emit:
+    // Input and reference outputs
+    untar                   = INPUT_CHECK.out.ch_untar   // channel: [ meta, dir ]
+    reference_dir           = SPACERANGER.out.ref_dir    // channel: [ meta, dir ]
+
+    // Preprocessing outputs
+    fastqc                  = ch_fastqc                  // channel: [ meta, html, zip ]
+    spaceranger_dir         = SPACERANGER.out.sr_dir     // channel: [ meta, dir ]
+    segmentation_mask       = ch_segmentation_mask       // channel: [ meta, tif ]
+    segmentation_geojson    = ch_segmentation_geojson    // channel: [ meta, geojson ]
+
     // SpatialData outputs
     sdata_raw               = ch_sdata_raw               // channel: [ meta, zarr ]
     sdata                   = ch_sdata_output            // channel: [ meta, zarr ]
     sdata_merged            = ch_sdata_merged            // channel: [ zarr ]
-    sdata_integrated        = ch_sdata_integrated        // channel: [ zarr ]
+    sdata_integrated        = ch_sdata_integrated        // channel: [ meta, zarr ]
 
     // AnnData outputs
+    adata_raw               = ch_adata_raw               // channel: [ meta, h5ad ]
     adata                   = ch_adata                   // channel: [ meta, h5ad ]
     adata_integrated        = ch_adata_integrated        // channel: [ h5ad ]
 
@@ -445,7 +469,8 @@ workflow SPATIALVI {
     report_html             = ch_report_html             // channel: [ meta, html ]
     report_notebook         = ch_report_notebook         // channel: [ meta, qmd ]
     report_params_yaml      = ch_report_params_yaml      // channel: [ meta, yml ]
-    report_artifacts        = ch_report_artifacts        // channel: [ meta, dir ]
+    report_artifacts        = ch_report_artifacts        // channel: [ meta, [ files ] ]
+    report_extensions       = ch_report_extensions       // channel: [ meta, dir ]
 
     // SVG results
     svg_csv                 = ch_svg_csv                 // channel: [ meta, csv ]
@@ -454,10 +479,15 @@ workflow SPATIALVI {
     integration_html        = ch_integration_html        // channel: [ meta, html ]
     integration_notebook    = ch_integration_notebook    // channel: [ meta, qmd ]
     integration_params_yaml = ch_integration_params_yaml // channel: [ meta, yml ]
-    integration_artifacts   = ch_integration_artifacts   // channel: [ meta, dir ]
+    integration_artifacts   = ch_integration_artifacts   // channel: [ meta, [ files ] ]
+    integration_extensions  = ch_integration_extensions  // channel: [ meta, dir ]
+
+    // Software versions
+    versions                = ch_collated_versions       // channel: [ yml ]
 
     // MultiQC
-    multiqc_report          = MULTIQC.out.report.toList() // channel: [ html ]
+    multiqc_report          = ch_multiqc_report          // channel: [ html ]
+    multiqc_files           = ch_multiqc_files           // channel: [ html | dir ]
 }
 
 /*
