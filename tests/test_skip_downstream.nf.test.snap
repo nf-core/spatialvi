@@ -30,6 +30,13 @@
             },
             [
                 "CytAssist_11mm_FFPE_Human_Glioblastoma_2",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar/fastq_dir",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar/fastq_dir/CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L001_R1_001.fastq.gz",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar/fastq_dir/CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L001_R2_001.fastq.gz",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar/fastq_dir/CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L002_R1_001.fastq.gz",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2/data/untar/fastq_dir/CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L002_R2_001.fastq.gz",
                 "CytAssist_11mm_FFPE_Human_Glioblastoma_2/fastqc",
                 "CytAssist_11mm_FFPE_Human_Glioblastoma_2/fastqc/CytAssist_11mm_FFPE_Human_Glioblastoma_2_1_fastqc.html",
                 "CytAssist_11mm_FFPE_Human_Glioblastoma_2/fastqc/CytAssist_11mm_FFPE_Human_Glioblastoma_2_1_fastqc.zip",
@@ -154,7 +161,31 @@
                 "multiqc/multiqc_data/spaceranger-count-stats.txt",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
-                "pipeline_info/nf_core_spatialvi_software_mqc_versions.yml"
+                "pipeline_info/nf_core_spatialvi_software_mqc_versions.yml",
+                "reference",
+                "reference/reference",
+                "reference/reference/fasta",
+                "reference/reference/fasta/genome.fa",
+                "reference/reference/fasta/genome.fa.fai",
+                "reference/reference/genes",
+                "reference/reference/genes/genes.gtf.gz",
+                "reference/reference/reference.json",
+                "reference/reference/star",
+                "reference/reference/star/Genome",
+                "reference/reference/star/SA",
+                "reference/reference/star/SAindex",
+                "reference/reference/star/chrLength.txt",
+                "reference/reference/star/chrName.txt",
+                "reference/reference/star/chrNameLength.txt",
+                "reference/reference/star/chrStart.txt",
+                "reference/reference/star/exonGeTrInfo.tab",
+                "reference/reference/star/exonInfo.tab",
+                "reference/reference/star/geneInfo.tab",
+                "reference/reference/star/genomeParameters.txt",
+                "reference/reference/star/sjdbInfo.txt",
+                "reference/reference/star/sjdbList.fromGTF.out.tab",
+                "reference/reference/star/sjdbList.out.tab",
+                "reference/reference/star/transcriptInfo.tab"
             ],
             [
                 "integration/data/merged.zarr/images",
@@ -311,6 +342,10 @@
                 "integration/data/merged.zarr/zarr.json"
             ],
             [
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L001_R1_001.fastq.gz:md5,7887c85d0dc0527cd4b198e34a979dc8",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L001_R2_001.fastq.gz:md5,76180521676b83e67996a349ff306c7b",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L002_R1_001.fastq.gz:md5,c5a35f43bb39d602c27eb360cf39d94f",
+                "CytAssist_11mm_FFPE_Human_Glioblastoma_2_S1_L002_R2_001.fastq.gz:md5,c410e2520d1b4c7c6fbc4a36a9e949d2",
                 "clusters.csv:md5,a53b18e9472bb24749d69145d0d3ed9c",
                 "clusters.csv:md5,e61073c0502c14030d7a487f7ef36a20",
                 "clusters.csv:md5,418fd1185ecf9aca9749c1d189373425",
@@ -350,13 +385,32 @@
                 "mqc_spaceranger_count_saturation.txt:md5,8a81c8b9831588776559c3e3a3d42aef",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
                 "multiqc_spaceranger_count.txt:md5,94d6308c11039ce04818426b49f27b22",
-                "spaceranger-count-stats.txt:md5,e47ed2e4e151aef489950b02d0765e54"
+                "spaceranger-count-stats.txt:md5,e47ed2e4e151aef489950b02d0765e54",
+                "genome.fa:md5,f315020d899597c1b57e5fe9f60f4c3e",
+                "genome.fa.fai:md5,3520cd30e1b100e55f578db9c855f685",
+                "genes.gtf.gz:md5,428eb76f23f848bbb727fa5001a4d0fb",
+                "reference.json:md5,06ae0a1acfcab7d73474fb2bc277d03b",
+                "Genome:md5,22102926fadf5890e905ca71b2da3f35",
+                "SA:md5,bcf3e1a855783105150b46c905465333",
+                "SAindex:md5,b93fb07d342e6c32a00ebc4311c0ad38",
+                "chrLength.txt:md5,c81f40f27e72606d7d07097c1d56a5b5",
+                "chrName.txt:md5,5ae68a67b70976ee95342a7451cb5af1",
+                "chrNameLength.txt:md5,b190587cae0531f3cf25552d8aa674db",
+                "chrStart.txt:md5,bc73df776dd3d5bb9cfcbcba60880519",
+                "exonGeTrInfo.tab:md5,d04497f69d6ef889efd4d34fe63edcc4",
+                "exonInfo.tab:md5,0d560290fab688b7268d88d5494bf9fe",
+                "geneInfo.tab:md5,8b608537307443ffaee4927d2b428805",
+                "genomeParameters.txt:md5,8ad5ebf7535ae88e7116492fb859373c",
+                "sjdbInfo.txt:md5,5690ea9d9f09f7ff85b7fd47bd234903",
+                "sjdbList.fromGTF.out.tab:md5,8760c33e966dad0b39f440301ebbdee4",
+                "sjdbList.out.tab:md5,9e4f991abbbfeb3935a2bb21b9e258f1",
+                "transcriptInfo.tab:md5,0c3a5adb49d15e5feff81db8e29f2e36"
             ]
         ],
-        "timestamp": "2026-10-12T02:15:14.671695933",
+        "timestamp": "2026-12-27T00:01:08.332872876",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.9"
         }
     }
 }
